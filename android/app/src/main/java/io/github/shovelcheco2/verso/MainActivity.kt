@@ -181,9 +181,9 @@ class MainActivity : Activity() {
             text(
                 "O Android Auto só mostra apps instalados pela Play Store. Para o Verso aparecer no carro, " +
                     "ele precisa ser instalado como se viesse da loja, por sua conta e risco:\n" +
-                    "• pelo computador: adb install -i com.android.vending Verso.apk\n" +
-                    "• ou com um app como o KingInstaller\n" +
-                    "• ou, com root, com ferramentas que fazem o mesmo.\n\n" +
+                    "• pelo celular: Obtainium com Shizuku (ou root), marcando \"Definir Google Play " +
+                    "como a fonte de instalação\"\n" +
+                    "• ou pelo computador: adb install -i com.android.vending Verso.apk\n\n" +
                     "Depois, nas configurações do Android Auto, toque 10 vezes em \"Versão\", abra " +
                     "⋮ → Configurações do desenvolvedor e marque \"Fontes desconhecidas\".",
                 15f, alpha = 0.75f,

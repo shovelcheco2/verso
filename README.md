@@ -88,8 +88,19 @@ músicas não aparece.
 
 ## Android
 
-Baixe o `Verso-<versão>.apk` em
-[Releases](https://github.com/shovelcheco2/verso/releases/latest) e instale.
+O jeito recomendado é o [Obtainium](https://github.com/ImranR98/Obtainium),
+que instala o APK direto dos releases deste repositório e avisa quando sai
+versão nova:
+
+1. Instale o Obtainium.
+2. Abra **[este link](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/shovelcheco2/verso)**
+   no celular, ou em **Adicionar app** cole
+   `https://github.com/shovelcheco2/verso` e toque no **+**.
+3. Toque em **Instalar**.
+
+Se preferir, baixe o `Verso-<versão>.apk` em
+[Releases](https://github.com/shovelcheco2/verso/releases/latest) e instale
+manualmente.
 
 O app do Android funciona com **qualquer app de música** (Spotify, YouTube
 Music, Deezer e outros). Não precisa de login nem de Premium: ele lê o que
@@ -97,7 +108,8 @@ está tocando pelo próprio Android.
 
 Na primeira vez, ele pede o **acesso a notificações**. É assim que o Android
 deixa um app ver a música que está tocando. Nenhuma notificação é lida. Se a
-opção aparecer bloqueada, vá em Configurações › Apps › Verso › ⋮ ›
+opção aparecer bloqueada (acontece quando o APK é instalado pelo navegador ou
+pelo gerenciador de arquivos), vá em Configurações › Apps › Verso › ⋮ ›
 **Permitir configurações restritas** e tente de novo.
 
 ### Android Auto
@@ -106,12 +118,17 @@ O Android Auto só mostra apps instalados pela Play Store, e o Verso não está
 na loja. Para ele aparecer no carro, é preciso instalar o APK como se viesse
 da loja. É um contorno não oficial, e fica a critério de cada um:
 
+- **Pelo celular, com o Obtainium.** Instale e ative o
+  [Shizuku](https://github.com/RikkaApps/Shizuku) (no Android 11 ou mais
+  novo, ele liga pela depuração sem fio, sem computador). No Obtainium, em
+  Configurações, marque **Usar Shizuku ou Sui para instalação** e **Definir
+  Google Play como a fonte de instalação**. Com root, o Shizuku não é
+  necessário. Se o Verso já estava instalado, desinstale e instale de novo
+  pelo Obtainium.
 - **Pelo computador**, com o celular conectado e a depuração USB ligada:
   ```bash
   adb install -i com.android.vending Verso-<versão>.apk
   ```
-- **Pelo celular**, com um app como o KingInstaller, que faz a mesma coisa.
-- **Com root**, há ferramentas que liberam apps no Android Auto.
 
 Depois, nas configurações do Android Auto, toque 10 vezes em **Versão** para
 liberar o modo desenvolvedor, abra ⋮ › **Configurações do desenvolvedor** e
