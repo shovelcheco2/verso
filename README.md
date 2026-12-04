@@ -121,9 +121,9 @@ da loja. É um contorno não oficial, e fica a critério de cada um:
 - **Pelo celular, com o Obtainium.** Instale e ative o
   [Shizuku](https://github.com/RikkaApps/Shizuku) (no Android 11 ou mais
   novo, ele liga pela depuração sem fio, sem computador). No Obtainium, em
-  Configurações, marque **Usar Shizuku ou Sui para instalação** e **Definir
-  Google Play como a fonte de instalação**. Com root, o Shizuku não é
-  necessário. Se o Verso já estava instalado, desinstale e instale de novo
+  Configurações, marque **Usar Shizuku ou Sui para instalação**. Ao adicionar
+  o Verso, marque **Definir Google Play como a fonte de instalação**, perto
+  do fim da tela. Com root, o Shizuku não é necessário. Se o Verso já estava instalado, desinstale e instale de novo
   pelo Obtainium.
 - **Pelo computador**, com o celular conectado e a depuração USB ligada:
   ```bash
