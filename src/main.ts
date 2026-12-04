@@ -94,6 +94,7 @@ function startPlayer(): void {
   let retryTimer = 0;
   let fastUntil = 0;
   let holdUntil = 0;
+  let restoredFor: string | null = null;
   let failures = 0;
 
   const local = new LocalDevice(DEVICE_NAME, {
@@ -189,12 +190,19 @@ function startPlayer(): void {
     clock.clear();
   }
 
-  function rememberLocalVolume(np: NowPlaying): void {
-    const volume = np.device?.volume;
-    if (!local.deviceId || np.device?.id !== local.deviceId || volume == null) return;
-    if (volume === settings.localVolume) return;
-    settings.localVolume = volume;
-    saveSettings(settings);
+  // Ao receber a reprodução, o Spotify impõe o volume de outro aparelho.
+  function restoreLocalVolume(np: NowPlaying): void {
+    const isLocal = Boolean(local.deviceId && np.device?.id === local.deviceId);
+    if (!isLocal) {
+      restoredFor = null;
+      return;
+    }
+    if (restoredFor === local.deviceId) return;
+    restoredFor = local.deviceId;
+    if (np.device && np.device.volume !== settings.localVolume) {
+      np.device.volume = settings.localVolume;
+      void playerApi.volume(settings.localVolume, local.deviceId).catch(() => {});
+    }
   }
 
   function updateControls(): void {
@@ -254,10 +262,10 @@ function startPlayer(): void {
         fastUntil = performance.now() + POLL.fastWindowMs;
       }
     }
+    restoreLocalVolume(np);
     view.setPaused(!np.isPlaying);
     wake.set(np.isPlaying);
     updateControls();
-    rememberLocalVolume(np);
     if (!changed) return;
 
     currentKey = key;
@@ -489,6 +497,10 @@ function startPlayer(): void {
   }
 
   function setVolume(percent: number): void {
+    if (percent > 0 && local.deviceId && current?.device?.id === local.deviceId) {
+      settings.localVolume = percent;
+      saveSettings(settings);
+    }
     void run(() => playerApi.volume(percent), {
       optimistic: () => {
         if (current?.device) current.device.volume = percent;
