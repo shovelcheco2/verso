@@ -3,6 +3,7 @@
 [![Abrir](https://img.shields.io/badge/abrir-shovelcheco2.github.io%2Fverso-informational)](https://shovelcheco2.github.io/verso/)
 [![Versão](https://img.shields.io/github/v/release/shovelcheco2/verso?label=vers%C3%A3o)](https://github.com/shovelcheco2/verso/releases/latest)
 [![Licença](https://img.shields.io/badge/licen%C3%A7a-MIT-green)](LICENSE)
+[![Android Auto](https://img.shields.io/badge/Android_Auto-como_instalar-3DDC84?logo=androidauto&logoColor=white)](#android-auto)
 
 Letra sincronizada da música que está tocando no Spotify, numa janela que
 pode ficar no canto da tela. Também controla a reprodução: fila, busca,
@@ -87,6 +88,8 @@ músicas não aparece.
 | `?`             | Atalhos                           |
 
 ## Android Auto
+
+![Android Auto](https://img.shields.io/badge/Android_Auto-Android_11%2B-3DDC84?logo=androidauto&logoColor=white)
 
 O app do Android existe para mostrar a letra na tela do carro. Funciona com
 **qualquer app de música** (Spotify, YouTube Music, Deezer e outros) e não
