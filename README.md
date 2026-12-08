@@ -98,6 +98,9 @@ versão nova:
    `https://github.com/shovelcheco2/verso` e toque no **+**.
 3. Toque em **Instalar**.
 
+Para usar no carro, não instale assim: siga os passos de
+[Android Auto](#android-auto), que já incluem o Obtainium.
+
 Se preferir, baixe o `Verso-<versão>.apk` em
 [Releases](https://github.com/shovelcheco2/verso/releases/latest) e instale
 manualmente.
@@ -116,23 +119,103 @@ pelo gerenciador de arquivos), vá em Configurações › Apps › Verso › ⋮
 
 O Android Auto só mostra apps instalados pela Play Store, e o Verso não está
 na loja. Para ele aparecer no carro, é preciso instalar o APK como se viesse
-da loja. É um contorno não oficial, e fica a critério de cada um:
+da loja. É um contorno não oficial, e fica a critério de cada um.
 
-- **Pelo celular, com o Obtainium.** Instale e ative o
-  [Shizuku](https://github.com/RikkaApps/Shizuku) (no Android 11 ou mais
-  novo, ele liga pela depuração sem fio, sem computador). No Obtainium, em
-  Configurações, marque **Usar Shizuku ou Sui para instalação**. Ao adicionar
-  o Verso, marque **Definir Google Play como a fonte de instalação**, perto
-  do fim da tela. Com root, o Shizuku não é necessário. Se o Verso já estava instalado, desinstale e instale de novo
-  pelo Obtainium.
-- **Pelo computador**, com o celular conectado e a depuração USB ligada:
-  ```bash
-  adb install -i com.android.vending Verso-<versão>.apk
-  ```
+Faça os passos abaixo na ordem, todos no celular. O caminho exato dos menus
+muda um pouco entre marcas. Se não achar uma opção, use a busca das
+Configurações.
 
-Depois, nas configurações do Android Auto, toque 10 vezes em **Versão** para
-liberar o modo desenvolvedor, abra ⋮ › **Configurações do desenvolvedor** e
-marque **Fontes desconhecidas**.
+#### 1. Ative as opções do desenvolvedor
+
+1. Abra Configurações › **Sobre o telefone**.
+2. Toque 7 vezes em **Número da versão**. Em Xiaomi, Redmi e Poco, toque em
+   **Versão do HyperOS** (ou **Versão do MIUI**). Em Samsung, fica em
+   Informações do software.
+3. Confirme com o PIN ou a senha da tela de bloqueio.
+
+As opções novas ficam em Configurações › Sistema › **Opções do
+desenvolvedor**. Em Xiaomi, Redmi e Poco: Configurações › Configurações
+adicionais › **Opções do desenvolvedor**.
+
+#### 2. Só em Xiaomi, Redmi e Poco
+
+O HyperOS e o MIUI bloqueiam instalações feitas pelo Shizuku. No Obtainium,
+o erro aparece como `failureIncompatible`. Para liberar:
+
+1. Em Opções do desenvolvedor, ligue **Instalar via USB**. O sistema pede uma
+   conta Xiaomi conectada no celular para liberar essa opção.
+2. Se aparecer **Depuração USB (Configurações de segurança)**, ligue também.
+
+#### 3. Instale e ligue o Shizuku
+
+O [Shizuku](https://github.com/RikkaApps/Shizuku) deixa o Obtainium instalar
+apps como se fosse a Play Store. Precisa de Android 11 ou mais novo e de uma
+rede Wi-Fi. Com root, pule este passo.
+
+1. Instale o Shizuku pela
+   [Play Store](https://play.google.com/store/apps/details?id=moe.shizuku.privileged.api)
+   ou pelos [releases](https://github.com/RikkaApps/Shizuku/releases).
+2. Conecte o celular a uma rede Wi-Fi.
+3. Abra o Shizuku. Em **Iniciar via depuração sem fio**, toque em **Parear**.
+   Uma notificação do Shizuku aparece.
+4. Em Opções do desenvolvedor › **Depuração sem fio**, ligue a chave e toque
+   em **Parear dispositivo com código de pareamento**.
+5. Digite o código de 6 dígitos na notificação do Shizuku.
+6. Volte ao Shizuku e toque em **Iniciar**. O topo deve mostrar que o Shizuku
+   está em execução.
+
+O Shizuku para quando o celular reinicia. Antes de instalar ou atualizar o
+Verso, abra o Shizuku e toque em **Iniciar** de novo, com a Depuração sem
+fio ligada. O pareamento é feito só uma vez.
+
+#### 4. Configure o Obtainium
+
+1. Instale o [Obtainium](https://github.com/ImranR98/Obtainium).
+2. Em **Configurações**, marque **Usar Shizuku ou Sui para instalação**.
+3. Quando o Shizuku pedir permissão para o Obtainium, toque em
+   **Permitir sempre**.
+4. Se o Verso já estava instalado de outro jeito (pelo navegador, pelo
+   gerenciador de arquivos ou sem a opção do passo 5), desinstale antes.
+
+#### 5. Adicione e instale o Verso
+
+1. Abra **[este link](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/shovelcheco2/verso)**
+   no celular, ou em **Adicionar app** cole
+   `https://github.com/shovelcheco2/verso`.
+2. Antes de confirmar, role até perto do fim da tela e marque **Definir
+   Google Play como a fonte de instalação**.
+3. Toque em **Adicionar** e depois em **Instalar**.
+
+As atualizações pelo Obtainium mantêm a Google Play como fonte, desde que o
+Shizuku esteja em execução.
+
+#### 6. Libere o Verso no Android Auto
+
+1. Abra as configurações do Android Auto: Configurações › Apps ›
+   **Android Auto** › Configurações adicionais no app. Em alguns celulares,
+   fica em Configurações › Dispositivos conectados › Preferências de
+   conexão › Android Auto.
+2. Role até o fim e toque 10 vezes em **Versão**. Confirme a ativação do
+   modo desenvolvedor.
+3. Abra ⋮ › **Configurações do desenvolvedor** e marque **Fontes
+   desconhecidas**.
+4. Volte e abra **Personalizar launcher**. Confira se o Verso está marcado.
+
+Na próxima conexão com o carro, o Verso aparece entre os apps.
+
+#### Pelo computador
+
+Se preferir não usar o Shizuku, instale pelo computador com o
+[adb](https://developer.android.com/tools/releases/platform-tools), com o
+celular conectado e a **Depuração USB** ligada nas opções do desenvolvedor.
+Em Xiaomi, Redmi e Poco, faça também o passo 2.
+
+```bash
+adb install -i com.android.vending Verso-<versão>.apk
+```
+
+Depois siga o passo 6. Nesse caso, as atualizações também precisam ser
+feitas pelo computador, com o mesmo comando.
 
 No carro, o Verso aparece como app de navegação: é o único tipo que pode
 desenhar livremente na tela. Enquanto ele está aberto, o mapa sai da tela
@@ -166,8 +249,19 @@ Quando só existe a letra sem sincronia, ela aparece inteira, sem acompanhar
 a música.
 
 **No Android, o Verso não aparece no carro.** Confira os passos de
-[Android Auto](#android-auto). Depois de mudar as configurações, desconecte e
-conecte o celular de novo.
+[Android Auto](#android-auto), principalmente o 5 e o 6. Se o Verso foi
+instalado sem a opção **Definir Google Play como a fonte de instalação**,
+desinstale e instale de novo pelo Obtainium com ela marcada. Depois de mudar
+as configurações, desconecte e conecte o celular de novo.
+
+**`failureIncompatible` ao instalar pelo Obtainium.** Em Xiaomi, Redmi e
+Poco, ligue **Instalar via USB** nas opções do desenvolvedor (passo 2 de
+[Android Auto](#android-auto)). Em qualquer marca, confira se o Shizuku está
+em execução: ele para quando o celular reinicia.
+
+**`INSTALL_FAILED_USER_RESTRICTED` ao instalar pelo adb.** Mesmo motivo: em
+Xiaomi, Redmi e Poco, ligue **Instalar via USB**. Se o celular mostrar um
+aviso pedindo confirmação, toque em **Instalar**.
 
 ## Rodar localmente
 
