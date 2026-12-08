@@ -8,7 +8,7 @@ Letra sincronizada da música que está tocando no Spotify, numa janela que
 pode ficar no canto da tela. Também controla a reprodução: fila, busca,
 playlists e dispositivos.
 
-Funciona no navegador e no Android, inclusive no Android Auto.
+Funciona no navegador e no carro, pelo Android Auto.
 
 <p>
   <img src="docs/janela.png" alt="Verso numa janela estreita no canto da tela" height="360">
@@ -20,10 +20,10 @@ Funciona no navegador e no Android, inclusive no Android Auto.
   <img src="docs/configurar.png" alt="Tela de configuração do primeiro acesso" width="49%">
 </p>
 
-| | Navegador | Android |
+| | Navegador | Android Auto |
 | --- | --- | --- |
 | Funciona com | Spotify | Qualquer app de música |
-| Precisa de | Spotify Premium e um app no painel do Spotify | Android 10 ou mais novo |
+| Precisa de | Spotify Premium e um app no painel do Spotify | Android 11 ou mais novo (10, se instalar pelo computador) |
 | Controle | Fila, busca, playlists, dispositivos, volume | Tocar, pausar, próxima, anterior |
 
 ## Navegador
@@ -86,46 +86,24 @@ músicas não aparece.
 | `W`             | Manter a tela acesa enquanto toca |
 | `?`             | Atalhos                           |
 
-## Android
+## Android Auto
 
-O jeito recomendado é o [Obtainium](https://github.com/ImranR98/Obtainium),
-que instala o APK direto dos releases deste repositório e avisa quando sai
-versão nova:
-
-1. Instale o Obtainium.
-2. Abra **[este link](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/shovelcheco2/verso)**
-   no celular, ou em **Adicionar app** cole
-   `https://github.com/shovelcheco2/verso` e toque no **+**.
-3. Toque em **Instalar**.
-
-Para usar no carro, não instale assim: siga os passos de
-[Android Auto](#android-auto), que já incluem o Obtainium.
-
-Se preferir, baixe o `Verso-<versão>.apk` em
-[Releases](https://github.com/shovelcheco2/verso/releases/latest) e instale
-manualmente.
-
-O app do Android funciona com **qualquer app de música** (Spotify, YouTube
-Music, Deezer e outros). Não precisa de login nem de Premium: ele lê o que
-está tocando pelo próprio Android.
-
-Na primeira vez, ele pede o **acesso a notificações**. É assim que o Android
-deixa um app ver a música que está tocando. Nenhuma notificação é lida. Se a
-opção aparecer bloqueada (acontece quando o APK é instalado pelo navegador ou
-pelo gerenciador de arquivos), vá em Configurações › Apps › Verso › ⋮ ›
-**Permitir configurações restritas** e tente de novo.
-
-### Android Auto
+O app do Android existe para mostrar a letra na tela do carro. Funciona com
+**qualquer app de música** (Spotify, YouTube Music, Deezer e outros) e não
+precisa de login nem de Premium: ele lê o que está tocando pelo próprio
+Android.
 
 O Android Auto só mostra apps instalados pela Play Store, e o Verso não está
-na loja. Para ele aparecer no carro, é preciso instalar o APK como se viesse
-da loja. É um contorno não oficial, e fica a critério de cada um.
+na loja. Por isso a instalação tem alguns passos a mais: o APK precisa ser
+instalado como se viesse da loja. É um contorno não oficial, e fica a
+critério de cada um. Baixar o APK e instalar pelo navegador não funciona: o
+app instala, mas não aparece no carro.
 
 Faça os passos abaixo na ordem, todos no celular. O caminho exato dos menus
 muda um pouco entre marcas. Se não achar uma opção, use a busca das
 Configurações.
 
-#### 1. Ative as opções do desenvolvedor
+### 1. Ative as opções do desenvolvedor
 
 1. Abra Configurações › **Sobre o telefone**.
 2. Toque 7 vezes em **Número da versão**. Em Xiaomi, Redmi e Poco, toque em
@@ -137,7 +115,7 @@ As opções novas ficam em Configurações › Sistema › **Opções do
 desenvolvedor**. Em Xiaomi, Redmi e Poco: Configurações › Configurações
 adicionais › **Opções do desenvolvedor**.
 
-#### 2. Só em Xiaomi, Redmi e Poco
+### 2. Só em Xiaomi, Redmi e Poco
 
 O HyperOS e o MIUI bloqueiam instalações feitas pelo Shizuku. No Obtainium,
 o erro aparece como `failureIncompatible`. Para liberar:
@@ -146,7 +124,7 @@ o erro aparece como `failureIncompatible`. Para liberar:
    conta Xiaomi conectada no celular para liberar essa opção.
 2. Se aparecer **Depuração USB (Configurações de segurança)**, ligue também.
 
-#### 3. Instale e ligue o Shizuku
+### 3. Instale e ligue o Shizuku
 
 O [Shizuku](https://github.com/RikkaApps/Shizuku) deixa o Obtainium instalar
 apps como se fosse a Play Store. Precisa de Android 11 ou mais novo e de uma
@@ -168,7 +146,7 @@ O Shizuku para quando o celular reinicia. Antes de instalar ou atualizar o
 Verso, abra o Shizuku e toque em **Iniciar** de novo, com a Depuração sem
 fio ligada. O pareamento é feito só uma vez.
 
-#### 4. Configure o Obtainium
+### 4. Configure o Obtainium
 
 1. Instale o [Obtainium](https://github.com/ImranR98/Obtainium).
 2. Em **Configurações**, marque **Usar Shizuku ou Sui para instalação**.
@@ -177,7 +155,7 @@ fio ligada. O pareamento é feito só uma vez.
 4. Se o Verso já estava instalado de outro jeito (pelo navegador, pelo
    gerenciador de arquivos ou sem a opção do passo 5), desinstale antes.
 
-#### 5. Adicione e instale o Verso
+### 5. Adicione e instale o Verso
 
 1. Abra **[este link](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/shovelcheco2/verso)**
    no celular, ou em **Adicionar app** cole
@@ -189,7 +167,17 @@ fio ligada. O pareamento é feito só uma vez.
 As atualizações pelo Obtainium mantêm a Google Play como fonte, desde que o
 Shizuku esteja em execução.
 
-#### 6. Libere o Verso no Android Auto
+### 6. Dê acesso às notificações
+
+1. Abra o Verso no celular.
+2. Quando ele pedir o **acesso a notificações**, toque para abrir a tela do
+   Android e ative o Verso.
+
+É assim que o Android deixa um app ver a música que está tocando. Nenhuma
+notificação é lida. Se a opção aparecer bloqueada, vá em Configurações ›
+Apps › Verso › ⋮ › **Permitir configurações restritas** e tente de novo.
+
+### 7. Libere o Verso no Android Auto
 
 1. Abra as configurações do Android Auto: Configurações › Apps ›
    **Android Auto** › Configurações adicionais no app. Em alguns celulares,
@@ -203,7 +191,7 @@ Shizuku esteja em execução.
 
 Na próxima conexão com o carro, o Verso aparece entre os apps.
 
-#### Pelo computador
+### Pelo computador
 
 Se preferir não usar o Shizuku, instale pelo computador com o
 [adb](https://developer.android.com/tools/releases/platform-tools), com o
@@ -214,7 +202,7 @@ Em Xiaomi, Redmi e Poco, faça também o passo 2.
 adb install -i com.android.vending Verso-<versão>.apk
 ```
 
-Depois siga o passo 6. Nesse caso, as atualizações também precisam ser
+Depois siga os passos 6 e 7. Nesse caso, as atualizações também precisam ser
 feitas pelo computador, com o mesmo comando.
 
 No carro, o Verso aparece como app de navegação: é o único tipo que pode
@@ -249,7 +237,7 @@ Quando só existe a letra sem sincronia, ela aparece inteira, sem acompanhar
 a música.
 
 **No Android, o Verso não aparece no carro.** Confira os passos de
-[Android Auto](#android-auto), principalmente o 5 e o 6. Se o Verso foi
+[Android Auto](#android-auto), principalmente do 5 ao 7. Se o Verso foi
 instalado sem a opção **Definir Google Play como a fonte de instalação**,
 desinstale e instale de novo pelo Obtainium com ela marcada. Depois de mudar
 as configurações, desconecte e conecte o celular de novo.
