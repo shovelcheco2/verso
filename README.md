@@ -16,6 +16,11 @@ Funciona no navegador e no carro, pelo Android Auto.
   <img src="docs/tela-cheia.png" alt="Verso em tela cheia" height="360">
 </p>
 
+- Letra sincronizada com a música que está tocando
+- Janela estreita no canto da tela ou tela cheia
+- Fila, busca, playlists e dispositivos do Spotify
+- Letra no carro, pelo Android Auto, com qualquer app de música
+
 <p>
   <img src="docs/fila.png" alt="Fila com a playlist que está tocando" width="49%">
   <img src="docs/configurar.png" alt="Tela de configuração do primeiro acesso" width="49%">
