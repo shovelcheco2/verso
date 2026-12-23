@@ -20,6 +20,8 @@ Funciona no navegador e no carro, pelo Android Auto.
 - Janela estreita no canto da tela ou tela cheia
 - Fila, busca, playlists e dispositivos do Spotify
 - Letra no carro, pelo Android Auto, com qualquer app de música
+- Letras das próximas músicas da fila salvas no celular, para trechos sem sinal
+- Relógio com a capa do álbum no carro, para quando não houver letra ou você preferir
 
 <p>
   <img src="docs/fila.png" alt="Fila com a playlist que está tocando" width="49%">
@@ -100,6 +102,15 @@ O app do Android existe para mostrar a letra na tela do carro. Funciona com
 **qualquer app de música** (Spotify, YouTube Music, Deezer e outros) e não
 precisa de login nem de Premium: ele lê o que está tocando pelo próprio
 Android.
+
+Com o Verso aberto, as letras das próximas 50 músicas da fila são baixadas
+aos poucos, no Wi-Fi ou nos dados móveis, e continuam disponíveis sem
+internet. Isso depende de o app de música informar a fila; o Spotify informa.
+Ficam salvas até 5.000 letras, e as menos ouvidas recentemente saem primeiro.
+
+O último botão da tela troca a letra por um relógio com a capa, e a escolha
+fica salva. O relógio também aparece sozinho quando a música não tem letra, é
+instrumental ou não há nada tocando.
 
 O Android Auto só mostra apps instalados pela Play Store, e o Verso não está
 na loja. Por isso a instalação tem alguns passos a mais: o APK precisa ser
@@ -220,7 +231,8 @@ principal.
 ## Privacidade
 
 - As letras vêm do [LRCLIB](https://lrclib.net). Só título, artista, álbum e
-  duração da música são enviados.
+  duração da música são enviados. No Android, isso inclui título e artista
+  das próximas músicas da fila.
 - No navegador, o Verso fala apenas com o Spotify e o LRCLIB. Não há
   servidor próprio.
 - O Verso controla a reprodução, mas só lê a sua biblioteca: não altera

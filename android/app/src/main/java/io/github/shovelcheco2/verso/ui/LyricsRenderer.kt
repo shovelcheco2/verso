@@ -62,8 +62,7 @@ class LyricsRenderer(private val density: Float, private val sizeFactor: Float) 
 
     fun draw(canvas: Canvas, area: Rect, ui: LyricsUi, playback: Playback?, nowElapsed: Long, frameNanos: Long) {
         val track = ui.track
-        updateBackground(track)
-        canvas.drawColor(background)
+        canvas.drawColor(backgroundFor(track))
 
         val pad = (area.width() * 0.04f).coerceIn(12 * density, 28 * density)
         var top = area.top + pad
@@ -228,11 +227,13 @@ class LyricsRenderer(private val density: Float, private val sizeFactor: Float) 
             .setIncludePad(false)
             .build()
 
-    private fun updateBackground(track: Track?) {
+    fun backgroundFor(track: Track?): Int {
         val source: Any? = track?.art ?: track?.lyricsKey
-        if (source === backgroundSource) return
-        backgroundSource = source
-        background = track?.art?.let(::coverColor) ?: DEFAULT_BG
+        if (source !== backgroundSource) {
+            backgroundSource = source
+            background = track?.art?.let(::coverColor) ?: DEFAULT_BG
+        }
+        return background
     }
 
     companion object {

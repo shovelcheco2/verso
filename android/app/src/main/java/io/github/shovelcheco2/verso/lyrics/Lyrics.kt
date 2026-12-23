@@ -15,9 +15,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import java.io.File
 import java.io.IOException
-import java.security.MessageDigest
 
 sealed interface LyricsResult {
     data class Synced(val lines: List<LyricLine>) : LyricsResult
@@ -57,6 +55,7 @@ object LyricsController {
     fun start(context: Context) {
         val ctx = context.applicationContext
         MediaWatcher.start(ctx)
+        LyricsPrefetcher.start(ctx)
         if (started) return
         started = true
         scope.launch {
@@ -108,7 +107,15 @@ object LyricsController {
 object LyricsResolver {
     suspend fun resolve(ctx: Context, track: Track): LyricsResult = withContext(Dispatchers.IO) {
         LyricsCache.read(ctx, track.lyricsKey)?.let { return@withContext it }
-        val result = lookup(track)
+        val saved = LyricsCache.readCandidates(ctx, track.title, track.artist)
+            ?.let { Match.pickBest(it, track.title, track.artist, track.durationMs / 1000.0) }
+            ?.let(::toResult)
+        if (saved is LyricsResult.Synced || saved is LyricsResult.Instrumental) return@withContext saved
+        val result = try {
+            lookup(track)
+        } catch (e: IOException) {
+            return@withContext saved ?: throw e
+        }
         LyricsCache.write(ctx, track.lyricsKey, result)
         result
     }
@@ -158,60 +165,5 @@ object LyricsResolver {
         plain?.let { return it }
         if (failed) throw IOException("LRCLIB indisponível")
         return LyricsResult.None
-    }
-}
-
-/** Ausências expiram em 7 dias porque o acervo do LRCLIB continua crescendo. */
-object LyricsCache {
-    private const val MISS_TTL_MS = 7L * 24 * 60 * 60 * 1000
-
-    private fun file(ctx: Context, key: String): File {
-        val dir = File(ctx.cacheDir, "lyrics").apply { mkdirs() }
-        val hash = MessageDigest.getInstance("SHA-1").digest(key.toByteArray())
-            .joinToString("") { "%02x".format(it) }
-        return File(dir, hash)
-    }
-
-    fun read(ctx: Context, key: String): LyricsResult? {
-        val f = file(ctx, key)
-        if (!f.exists()) return null
-        return try {
-            val text = f.readText()
-            val nl = text.indexOf('\n').let { if (it < 0) text.length else it }
-            val header = text.substring(0, nl).split('|')
-            val body = if (nl < text.length) text.substring(nl + 1) else ""
-            when (header[0]) {
-                "S" -> LyricsResult.Synced(
-                    body.lineSequence().filter { it.isNotEmpty() }.map {
-                        val tab = it.indexOf('\t')
-                        LyricLine(it.substring(0, tab).toLong(), it.substring(tab + 1))
-                    }.toList(),
-                )
-                "P" -> LyricsResult.Plain(body)
-                "I" -> LyricsResult.Instrumental
-                "N" -> if (System.currentTimeMillis() - header[1].toLong() > MISS_TTL_MS) {
-                    f.delete(); null
-                } else LyricsResult.None
-                else -> null
-            }
-        } catch (e: Exception) {
-            f.delete()
-            null
-        }
-    }
-
-    fun write(ctx: Context, key: String, result: LyricsResult) {
-        val content = when (result) {
-            is LyricsResult.Synced -> "S\n" + result.lines.joinToString("\n") {
-                "${it.timeMs}\t${it.text.replace('\n', ' ')}"
-            }
-            is LyricsResult.Plain -> "P\n${result.text}"
-            LyricsResult.Instrumental -> "I"
-            LyricsResult.None -> "N|${System.currentTimeMillis()}"
-        }
-        try {
-            file(ctx, key).writeText(content)
-        } catch (e: IOException) {
-        }
     }
 }

@@ -5,6 +5,7 @@ import android.content.Context
 import android.graphics.Bitmap
 import android.media.MediaMetadata
 import android.media.session.MediaController
+import android.media.session.MediaSession
 import android.media.session.MediaSessionManager
 import android.media.session.PlaybackState
 import android.os.Handler
@@ -23,7 +24,7 @@ data class Track(
     val packageName: String,
 ) {
     val primaryArtist: String
-        get() = artist.split(", ", " & ", " feat. ", " feat ", " ft. ").first().trim()
+        get() = primaryArtist(artist)
 
     val lyricsKey: String
         get() = "${title.lowercase()}|${artist.lowercase()}|${durationMs / 1000}"
@@ -39,11 +40,22 @@ data class Playback(
         if (playing) positionMs + ((nowElapsed - updatedAt) * speed).toLong() else positionMs
 }
 
+data class QueuedTrack(val title: String, val artist: String) {
+    val primaryArtist: String
+        get() = primaryArtist(artist)
+}
+
+private fun primaryArtist(artist: String) =
+    artist.split(", ", " & ", " feat. ", " feat ", " ft. ").first().trim()
+
 object MediaWatcher {
     private const val SPOTIFY = "com.spotify.music"
 
     private val _track = MutableStateFlow<Track?>(null)
     val track: StateFlow<Track?> = _track.asStateFlow()
+
+    private val _upcoming = MutableStateFlow<List<QueuedTrack>>(emptyList())
+    val upcoming: StateFlow<List<QueuedTrack>> = _upcoming.asStateFlow()
 
     private val _playback = MutableStateFlow<Playback?>(null)
     val playback: StateFlow<Playback?> = _playback.asStateFlow()
@@ -61,7 +73,12 @@ object MediaWatcher {
     }
 
     private val callback = object : MediaController.Callback() {
-        override fun onMetadataChanged(metadata: MediaMetadata?) = publishMetadata(controller)
+        override fun onMetadataChanged(metadata: MediaMetadata?) {
+            publishMetadata(controller)
+            publishQueue(controller)
+        }
+
+        override fun onQueueChanged(queue: MutableList<MediaSession.QueueItem>?) = publishQueue(controller)
 
         override fun onPlaybackStateChanged(state: PlaybackState?) {
             publishPlayback(state)
@@ -136,6 +153,7 @@ object MediaWatcher {
         controller = best
         best?.registerCallback(callback, handler)
         publishMetadata(best)
+        publishQueue(best)
         publishPlayback(best?.playbackState)
     }
 
@@ -156,6 +174,16 @@ object MediaWatcher {
                 ?: md.getBitmap(MediaMetadata.METADATA_KEY_ART),
             packageName = c.packageName,
         )
+    }
+
+    private fun publishQueue(c: MediaController?) {
+        val queue = c?.queue.orEmpty()
+        val current = queue.indexOfFirst { it.queueId == c?.playbackState?.activeQueueItemId }
+        _upcoming.value = queue.drop(current + 1).mapNotNull {
+            val title = it.description.title?.toString().orEmpty()
+            val artist = it.description.subtitle?.toString().orEmpty()
+            if (title.isBlank() || artist.isBlank()) null else QueuedTrack(title, artist)
+        }
     }
 
     private fun publishPlayback(state: PlaybackState?) {

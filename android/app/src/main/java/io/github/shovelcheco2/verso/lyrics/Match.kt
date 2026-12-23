@@ -43,6 +43,11 @@ object Match {
         return x.count { it in y }.toDouble() / minOf(x.size, y.size)
     }
 
+    fun sameSong(c: LrcRecord, title: String, artist: String): Boolean =
+        similarity(compareKey(cleanTitle(title)), compareKey(cleanTitle(c.trackName))) >= 0.6 &&
+            overlap(compareKey(artist), compareKey(c.artistName)) >= 0.5 &&
+            (c.syncedLyrics != null || c.plainLyrics != null || c.instrumental)
+
     fun pickBest(candidates: List<LrcRecord>, title: String, artist: String, durationSec: Double): LrcRecord? {
         val t = compareKey(cleanTitle(title))
         val a = compareKey(artist)
@@ -50,11 +55,9 @@ object Match {
         var bestScore = Double.NEGATIVE_INFINITY
         for (c in candidates) {
             val diff = if (durationSec > 0) abs(c.duration - durationSec) else 0.0
-            if (diff > 3) continue
+            if (diff > 3 || !sameSong(c, title, artist)) continue
             val ts = similarity(t, compareKey(cleanTitle(c.trackName)))
             val ars = overlap(a, compareKey(c.artistName))
-            if (ts < 0.6 || ars < 0.5) continue
-            if (c.syncedLyrics == null && c.plainLyrics == null && !c.instrumental) continue
             val score = ts * 2 + ars + (if (c.syncedLyrics != null) 3 else 0) - diff * 0.1
             if (score > bestScore) {
                 bestScore = score

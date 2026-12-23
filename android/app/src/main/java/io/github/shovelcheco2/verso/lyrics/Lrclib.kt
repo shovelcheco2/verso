@@ -53,6 +53,23 @@ object Lrclib {
         }
     }
 
+    fun encode(records: List<LrcRecord>): String = JSONArray(
+        records.map {
+            JSONObject()
+                .put("trackName", it.trackName)
+                .put("artistName", it.artistName)
+                .put("duration", it.duration)
+                .put("instrumental", it.instrumental)
+                .put("plainLyrics", it.plainLyrics.takeIf { _ -> it.syncedLyrics == null })
+                .put("syncedLyrics", it.syncedLyrics)
+        },
+    ).toString()
+
+    fun decode(json: String): List<LrcRecord> {
+        val arr = JSONArray(json)
+        return (0 until arr.length()).mapNotNull { parse(arr.getJSONObject(it)) }
+    }
+
     private fun JSONObject.stringOrNull(key: String): String? =
         if (isNull(key)) null else optString(key).takeIf { it.isNotEmpty() }
 

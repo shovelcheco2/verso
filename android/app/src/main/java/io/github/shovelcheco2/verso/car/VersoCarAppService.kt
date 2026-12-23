@@ -1,5 +1,6 @@
 package io.github.shovelcheco2.verso.car
 
+import android.content.Context
 import android.content.Intent
 import android.content.pm.ApplicationInfo
 import android.graphics.Rect
@@ -19,12 +20,17 @@ import androidx.car.app.model.CarIcon
 import androidx.car.app.model.Template
 import androidx.car.app.navigation.model.NavigationTemplate
 import androidx.car.app.validation.HostValidator
+import androidx.core.content.edit
 import androidx.core.graphics.drawable.IconCompat
 import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
 import io.github.shovelcheco2.verso.R
 import io.github.shovelcheco2.verso.lyrics.LyricsController
+import io.github.shovelcheco2.verso.lyrics.LyricsResult
+import io.github.shovelcheco2.verso.lyrics.LyricsUi
+import io.github.shovelcheco2.verso.lyrics.track
 import io.github.shovelcheco2.verso.media.MediaWatcher
+import io.github.shovelcheco2.verso.ui.ClockFace
 import io.github.shovelcheco2.verso.ui.LyricsRenderer
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -58,6 +64,9 @@ class LyricsScreen(carContext: CarContext) : Screen(carContext), SurfaceCallback
 
     private var surface: SurfaceContainer? = null
     private var renderer: LyricsRenderer? = null
+    private var clock: ClockFace? = null
+    private val prefs = carContext.getSharedPreferences("carro", Context.MODE_PRIVATE)
+    private var clockChosen = prefs.getBoolean(CLOCK_KEY, false)
     private val visibleArea = Rect()
     private val area = Rect()
     private var looping = false
@@ -71,7 +80,7 @@ class LyricsScreen(carContext: CarContext) : Screen(carContext), SurfaceCallback
         override fun run() {
             if (!looping) return
             drawFrame(System.nanoTime())
-            val active = playing || SystemClock.uptimeMillis() < activeUntil
+            val active = !showsClock(LyricsController.state.value) && playing || SystemClock.uptimeMillis() < activeUntil
             handler.postDelayed(this, if (active) FRAME_MS else IDLE_FRAME_MS)
         }
     }
@@ -110,6 +119,7 @@ class LyricsScreen(carContext: CarContext) : Screen(carContext), SurfaceCallback
             .addAction(action(R.drawable.ic_previous) { MediaWatcher.previous() })
             .addAction(action(if (playing) R.drawable.ic_pause else R.drawable.ic_play) { MediaWatcher.playPause() })
             .addAction(action(R.drawable.ic_next) { MediaWatcher.next() })
+            .addAction(action(if (clockChosen) R.drawable.ic_lyrics else R.drawable.ic_clock) { toggleClock() })
             .build()
 
         return NavigationTemplate.Builder().setActionStrip(strip).build()
@@ -118,10 +128,12 @@ class LyricsScreen(carContext: CarContext) : Screen(carContext), SurfaceCallback
     override fun onSurfaceAvailable(surfaceContainer: SurfaceContainer) {
         surface = surfaceContainer
         renderer = LyricsRenderer(surfaceContainer.dpi / 160f, sizeFactor = 0.05f)
+        clock = ClockFace(carContext, surfaceContainer.dpi / 160f)
         startLoop()
     }
 
     private companion object {
+        const val CLOCK_KEY = "relogio"
         const val FRAME_MS = 33L
         const val IDLE_FRAME_MS = 1000L
         const val SETTLE_MS = 1500L
@@ -139,6 +151,22 @@ class LyricsScreen(carContext: CarContext) : Screen(carContext), SurfaceCallback
     override fun onStableAreaChanged(stableArea: Rect) {
         if (visibleArea.isEmpty) visibleArea.set(stableArea)
     }
+
+    private fun toggleClock() {
+        clockChosen = !clockChosen
+        prefs.edit { putBoolean(CLOCK_KEY, clockChosen) }
+        wake()
+        invalidate()
+    }
+
+    private fun missingLyricsNote(ui: LyricsUi): String? = when ((ui as? LyricsUi.Ready)?.result) {
+        LyricsResult.None -> "Sem letra"
+        LyricsResult.Instrumental -> "Instrumental"
+        else -> null
+    }
+
+    private fun showsClock(ui: LyricsUi): Boolean =
+        ui != LyricsUi.NoAccess && (clockChosen || ui == LyricsUi.Idle || missingLyricsNote(ui) != null)
 
     private fun wake() {
         activeUntil = SystemClock.uptimeMillis() + SETTLE_MS
@@ -162,6 +190,7 @@ class LyricsScreen(carContext: CarContext) : Screen(carContext), SurfaceCallback
         val container = surface ?: return
         val s = container.surface ?: return
         val r = renderer ?: return
+        val c = clock ?: return
         if (!s.isValid) return
         if (visibleArea.isEmpty) area.set(0, 0, container.width, container.height) else area.set(visibleArea)
         val canvas = try {
@@ -170,13 +199,14 @@ class LyricsScreen(carContext: CarContext) : Screen(carContext), SurfaceCallback
             return
         }
         try {
-            r.draw(
-                canvas, area,
-                LyricsController.state.value,
-                MediaWatcher.playback.value,
-                SystemClock.elapsedRealtime(),
-                frameNanos,
-            )
+            val ui = LyricsController.state.value
+            val playback = MediaWatcher.playback.value
+            val now = SystemClock.elapsedRealtime()
+            if (showsClock(ui)) {
+                c.draw(canvas, area, r.backgroundFor(ui.track), ui.track, playback, missingLyricsNote(ui), now)
+            } else {
+                r.draw(canvas, area, ui, playback, now, frameNanos)
+            }
         } finally {
             s.unlockCanvasAndPost(canvas)
         }
