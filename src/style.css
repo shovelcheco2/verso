@@ -1066,3 +1066,34 @@ button.row:disabled {
     opacity: 1;
   }
 }
+
+@media (max-width: 430px) {
+  .button-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 0;
+  }
+  /* sem as caixas dos grupos, o espaço livre se divide por igual entre todos os botões */
+  .button-row .side,
+  .button-row .buttons {
+    display: contents;
+  }
+  .button-row .icon-btn,
+  .device-btn {
+    flex: none;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+  }
+  .button-row .icon-btn.play {
+    width: 42px;
+    height: 42px;
+  }
+}
+
+@media (max-width: 290px) {
+  .button-row .toggle {
+    display: none;
+  }
+}
