@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Verso
+GenericName=Letras do Spotify
+Comment=Letra sincronizada da música que está tocando no Spotify
+Exec=verso
+Icon=io.github.shovelcheco2.Verso
+Terminal=false
+Categories=AudioVideo;Audio;Player;
+Keywords=spotify;letra;lyrics;musica;
+StartupNotify=true
+StartupWMClass=io.github.shovelcheco2.Verso

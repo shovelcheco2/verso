@@ -58,6 +58,23 @@ No Chrome ou no Edge, use **Instalar Verso** no menu do navegador (ou o
 ícone na barra de endereço). Ele ganha janela própria e ícone no menu de
 aplicativos.
 
+### No Linux
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/shovelcheco2/verso/main/instalar.sh | bash
+```
+
+Cria um atalho no menu de aplicativos que abre o Verso em janela própria, na
+posição e no tamanho em que você a deixou. Instala em `~/.local`, sem `sudo`,
+e também está no [Shovelcheco Hub](https://github.com/shovelcheco2/shovelcheco-hub).
+
+Precisa do Brave ou do Google Chrome e de Python 3. Testado com o Brave no
+GNOME 50. O login fica num perfil separado do navegador.
+
+Desinstalar: `./instalar.sh --remover`, ou
+`curl -fsSL https://raw.githubusercontent.com/shovelcheco2/verso/main/instalar.sh | bash -s -- --remover`.
+O login fica guardado em `~/.local/share/verso-perfil`.
+
 ### Uso
 
 A música pode tocar no próprio Verso ou em qualquer aparelho com Spotify

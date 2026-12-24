@@ -9,7 +9,22 @@ permissions:
   contents: write
 
 jobs:
+  versao:
+    runs-on: ubuntu-latest
+    outputs:
+      gerar: ${{ steps.conferir.outputs.gerar }}
+    steps:
+      - uses: actions/checkout@v7
+      # uma versão só do computador não pode publicar um APK
+      - id: conferir
+        run: |
+          if [ "$GITHUB_REF_TYPE" != tag ] || grep -qF "versionName = \"${GITHUB_REF_NAME#v}\"" android/app/build.gradle.kts; then
+            echo "gerar=true" >> "$GITHUB_OUTPUT"
+          fi
+
   apk:
+    needs: versao
+    if: needs.versao.outputs.gerar == 'true'
     runs-on: ubuntu-latest
     defaults:
       run:
