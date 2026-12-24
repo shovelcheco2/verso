@@ -7,7 +7,7 @@ from fractions import Fraction
 from math import ceil, floor
 from pathlib import Path
 
-VERSION = "1.1.1"
+VERSION = "1.1.2"
 URL = "https://shovelcheco2.github.io/verso/"
 APP = "io.github.shovelcheco2.Verso"
 ESCALA = Fraction(9, 10)

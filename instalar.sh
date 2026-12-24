@@ -6,11 +6,17 @@ RAW="https://github.com/shovelcheco2/verso/archive/refs/heads/main.tar.gz"
 DATA="${XDG_DATA_HOME:-$HOME/.local/share}"
 BIN="$HOME/.local/bin"
 
+atualizar_menu() {
+  # um icon-theme.cache mais novo que a pasta esconde o ícone recém-instalado
+  touch "$DATA/icons/hicolor" 2>/dev/null || true
+  update-desktop-database "$DATA/applications" 2>/dev/null || true
+}
+
 if [[ "${1:-}" == "--remover" ]]; then
   rm -rf "$DATA/verso"
   rm -f "$BIN/verso" "$DATA/applications/$APP_ID.desktop" \
         "$DATA/icons/hicolor/scalable/apps/$APP_ID.svg"
-  update-desktop-database "$DATA/applications" 2>/dev/null || true
+  atualizar_menu
   echo "Verso removido. O login continua guardado no perfil do navegador."
   exit 0
 fi
@@ -36,6 +42,6 @@ mkdir -p "$BIN" "$DATA/applications"
 ln -sfn "$DATA/verso/verso.py" "$BIN/verso"
 sed "s|^Exec=.*|Exec=\"$BIN/verso\"|" "$SRC/linux/$APP_ID.desktop" > "$DATA/applications/$APP_ID.desktop"
 install -Dm644 "$SRC/public/icon.svg" "$DATA/icons/hicolor/scalable/apps/$APP_ID.svg"
-update-desktop-database "$DATA/applications" 2>/dev/null || true
+atualizar_menu
 
 echo "Verso instalado. Abra pelo menu de aplicativos."
